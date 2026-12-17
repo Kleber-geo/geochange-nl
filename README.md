@@ -423,11 +423,11 @@ outputs whose status is uncertain.
 | AI roof instances (SAM 3 outputs) and files that reproduce them | no licence granted by me; reuse follows the SAM License and the imagery attribution |
 | Basemaps (online only) | © OpenStreetMap contributors (ODbL); BRT Achtergrondkaart, Kadaster via PDOK (CC BY 4.0) |
 
-Two licensing questions are unresolved. The SAM License does not define the status of model outputs, so I
-publish the AI roof instances for transparency and reproducibility without a licence of my own. The metadata
-records in `data/raw/metadata/` do not state a licence; they are kept unchanged for provenance. Details, file
-lists and the redistribution status of each part are in [LICENSES.md](LICENSES.md), which is a good-faith
-summary, not legal advice.
+Two points remain open. The SAM License wording appears to support redistributing generated outputs, but it
+does not explicitly define their classification or ownership; I publish the AI roof instances for transparency
+and reproducibility, with a copy of the licence, and grant no licence of my own for them. The metadata records in
+`data/raw/metadata/` are kept unchanged for provenance; their own redistribution licence has not been explicitly
+confirmed. Sources, relevant licence provisions and file lists are in [LICENSES.md](LICENSES.md).
 
 ## 10. AI-assisted development
 
