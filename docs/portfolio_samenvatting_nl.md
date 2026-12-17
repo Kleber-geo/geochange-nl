@@ -1,8 +1,7 @@
 # GeoChange NL — AI-ondersteunde mutatiedetectie van gebouwen uit luchtfoto's
 
-*Onafhankelijk, educatief proof of concept. Geïnspireerd door GeoAI-toepassingen in de publieke sector, zoals
-het gebruik van AI op luchtfoto's door het Rijksvastgoedbedrijf. Dit is geen officieel project van het
-Rijksvastgoedbedrijf, Kadaster of PDOK.*
+*Onafhankelijk GeoAI-portfolioproject over veranderingsdetectie van gebouwen, ruimtelijke datakwaliteit en
+vastgoedinformatiebeheer. De volledige Engelstalige documentatie staat in de [README](../README.md).*
 
 ## Doel
 Laten zien hoe GeoAI het beheer van **geo-informatie** over gebouwen kan ondersteunen. Het project zoekt
@@ -70,8 +69,8 @@ SAM 3-detecties en de BAG-geometrie en -status in QGIS en op de interactieve kaa
   - **0 valse detecties.**
   - **1 object waarvan de aard uit luchtfoto's niet te bepalen is** (P002).
 - **BAG.** De BAG was bij **14 items (11 locaties) consistent** met het luchtbeeld van 2026. Bij **17 items
-  (12 locaties) is geen registeractie nodig**. Alleen voor P002 is de actie *bestaan/registratie controleren*, via BGT, AHN of een
-  veldbezoek. Een BAG-fout is niet vastgesteld.
+  (12 locaties) is geen registeractie nodig**. Alleen voor P002 is de actie *bestaan/registratie
+  controleren*, via BGT, AHN of een veldbezoek. Een BAG-fout is niet vastgesteld.
 - **Vergeleken met de automatische kandidaten:**
   - 13 keer eens;
   - 2 keer een "onzekere" kandidaat opgelost;
@@ -79,8 +78,8 @@ SAM 3-detecties en de BAG-geometrie en -status in QGIS en op de interactieve kaa
   - 1 keer open gelaten;
   - 0 keer tegengesproken.
 - **Wat dit niet zegt.** Dit zijn **tellingen van een doelgerichte, geprioriteerde selectie**, die ik als enige
-  beoordelaar heb gemaakt terwijl ik het automatische resultaat kon zien. Het is **geen nauwkeurigheidsschatting** van het model of
-  van de BAG. Daarvoor is een aselecte, onafhankelijk gevalideerde steekproef nodig.
+  beoordelaar heb gemaakt terwijl ik het automatische resultaat kon zien. Het is **geen
+  nauwkeurigheidsschatting** van het model of van de BAG. Daarvoor is een aselecte, onafhankelijk gevalideerde steekproef nodig.
 - **Drempelgevoeligheid P001.** De automatische tekst "ook in 2022 niet gedetecteerd" is een drempeleffect:
   de AI-dekking in 2022 is 0,787 bij een drempel van 0,8. Bij een drempel van 0,75 of lager zou de tekst "ook in
   2022 gedetecteerd" luiden. De prioriteit (Hoog) verandert niet: die kwam uit de lage beeldgelijkenis
@@ -107,8 +106,8 @@ SAM 3-detecties en de BAG-geometrie en -status in QGIS en op de interactieve kaa
   - fysieke verandering, bouwvoortgang, tijdelijke bouwwerken en modelfouten uit elkaar houden, zodat een
     modelfout nooit tot een registermutatie leidt;
   - inspectietijd richten op de enkele objecten die een andere bron nodig hebben.
-- **Voor het Rijksvastgoedbedrijf** (alleen als inspiratie; er is geen interne data of kennis gebruikt): zo'n
-  keten kan een eerste selectie maken bij elke nieuwe luchtfotojaargang, onder vier voorwaarden:
+- **Voor organisaties met een grote vastgoedportefeuille:** zo'n keten kan een eerste selectie maken bij elke
+  nieuwe luchtfotojaargang, onder vier voorwaarden:
   - AI dient als triage, niet als besluit;
   - de menselijke stap is ingebouwd;
   - de nauwkeurigheid wordt gemeten op een aselecte steekproef;
@@ -133,9 +132,11 @@ SAM 3-detecties en de BAG-geometrie en -status in QGIS en op de interactieve kaa
 - **Mens-in-de-lus:** AI als triage, gevolgd door menselijke validatie en registeractie. Dat sluit aan bij
   actualisatie, kwaliteitscontrole en vastgoedbeheer in de publieke sector.
 
-*Licenties:* mijn code valt onder MIT, mijn documentatie en figuren onder CC BY 4.0. De luchtfoto's (CC BY 4.0,
-"Beeldmateriaal.nl"), de BAG (Public Domain Mark 1.0) en SAM 3 (SAM License van Meta; geen modelgewichten in de
-repository) houden hun eigen licentie; zie `LICENSES.md`.
+*Licenties:* mijn eigen code valt onder MIT, mijn eigen teksten, figuurontwerp en handmatige oordelen onder
+CC BY 4.0. De luchtfoto's (CC BY 4.0, naamsvermelding "Beeldmateriaal.nl") en de BAG (Public Domain Mark 1.0)
+houden hun eigen licentie. Voor de met SAM 3 gemaakte AI-dakinstanties verleen ik geen eigen licentie, omdat de
+status van modeluitvoer onder de SAM License van Meta niet vaststaat; een kopie van die licentie staat in
+`licenses/`. Er zitten geen modelgewichten in de repository. Zie [LICENSES.md](../LICENSES.md).
 
 *Transparantie:* ik heb de code en documentatie ontwikkeld met hulp van een AI-codeerassistent (Claude,
 Anthropic). Ik bepaalde de doelen, ontwerpkeuzes en randvoorwaarden en heb de resultaten gecontroleerd. Alle

@@ -67,10 +67,10 @@ project.clear()
 project.setFileName(str(PROJECT_FILE))
 project.setFilePathStorage(Qgis.FilePathType.Relative)
 project.setCrs(RD)
-project.setTitle('GeoChange NL – building mutations Leeuwesteyn 2022 → 2026')
+project.setTitle('GeoChange NL – building changes Leeuwesteyn 2022 → 2026')
 md = project.metadata()
 md.setAuthor('Kleber Pereira')
-md.setAbstract('Independent, educational proof of concept (not an official Rijksvastgoedbedrijf project). AI roof '
+md.setAbstract('Independent GeoAI portfolio project. AI roof '
                'instances (SAM 3) for 2022 and 2026, temporal change groups G1–G40, BAG comparison and the 81 review '
                'items (P001–P041, G1–G40) with an editable manual-validation layer. All classes are automated '
                'candidates, except the items reviewed by a person (marked ✓). Aerial imagery: Beeldmateriaal Nederland / PDOK (CC BY 4.0). BAG: Kadaster / '

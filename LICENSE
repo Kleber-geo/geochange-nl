@@ -21,6 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---------------------------------------------------------------------------
-Scope: this MIT licence covers only the original source code in this
-repository (see LICENSES.md). Documentation and figures are licensed under
-CC BY 4.0; third-party data, imagery and models keep their own licences.
+Scope: this MIT licence covers only my original source code in this
+repository. My documentation, figure design and validation judgements are
+licensed under CC BY 4.0. Third-party data and model-derived outputs are not
+covered by either licence; see LICENSES.md.

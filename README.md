@@ -1,6 +1,6 @@
 # GeoChange NL
 
-### AI-assisted detection of building mutations in Dutch aerial imagery — with a human in the loop
+### AI-assisted building change detection and BAG data-quality assessment from Dutch aerial imagery
 
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Docs & figures: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20figures-CC%20BY%204.0-lightgrey.svg)](LICENSES.md)
@@ -9,70 +9,69 @@
 ![QGIS 3.32](https://img.shields.io/badge/QGIS-3.32-informational.svg)
 ![EPSG:28992](https://img.shields.io/badge/CRS-EPSG%3A28992-informational.svg)
 
-An **independent, educational GeoAI proof of concept** by Kleber Pereira. For a 250 × 250 m residential area in
-Leidsche Rijn (Utrecht) it answers two questions with open data only:
+**GeoChange NL** is an independent GeoAI portfolio project by Kleber Pereira. It shows how open aerial imagery, a
+pretrained segmentation model and the Dutch building register can work together to keep building information
+current, with a person making the final judgement.
 
-1. **What changed** between the 2022 and 2026 aerial images?
-2. **Where does the imagery disagree** with the national building register (BAG)?
-
-A pretrained segmentation model (SAM 3) proposes candidates, transparent rules rank them, and I reviewed the most
-important ones myself.
-
-> [!NOTE]
-> Inspired by public-sector GeoAI, in particular the Rijksvastgoedbedrijf's use of AI on aerial photos to detect
-> building mutations (news item of 24 April 2025). This is **not** an official Rijksvastgoedbedrijf, Kadaster or
-> PDOK project: it was not commissioned, reviewed or endorsed by them, and it uses no internal data.
+**🇳🇱 Nederlandstalige samenvatting: [docs/portfolio_samenvatting_nl.md](docs/portfolio_samenvatting_nl.md)**
 
 [![Project summary](docs/images/geochange_nl_summary.jpg)](outputs/figures/geochange_nl_summary.png)
 
----
+## Executive summary
+
+**The question.** Organisations that manage buildings and real estate need building information that is current,
+complete and reliable. Comparing new aerial photos with a register by hand is slow. Can AI do the first pass and
+point a reviewer to the places that matter?
+
+**The approach.** For a 250 × 250 m residential area in Leidsche Rijn (Utrecht), SAM 3 outlined roofs in the 2022
+and 2026 PDOK aerial images (8 cm). I matched the outlines between the years and against the national building
+register (BAG), ranked the differences with transparent rules, and reviewed the most important ones myself.
+
+**Main findings.**
+- **15 of 40 matched object groups show a candidate physical change between 2022 and 2026**, including the
+  demolition of a 2,457 m² building (also recorded in BAG as "Pand gesloopt"), new construction on several plots,
+  completed roofs and two temporary site cabins.
+- **The register was largely up to date.** The large changes were already in BAG. Most disagreements between the
+  imagery and BAG point to the model rather than the register: 134 registered buildings had no AI outline
+  (unverified omissions; 105 of them smaller than 30 m²).
+- **81 items for review, 18 reviewed by me** (17 distinct objects at 13 sites). My judgements agreed with the
+  automated candidate 13 times, resolved 2 uncertain cases, added a second aspect in 2 cases and left 1 open.
+  None contradicted it, and none of the reviewed AI outlines was a false detection.
+- **One object needs another source** (P002): visible in the imagery but not in BAG, and its function cannot be
+  judged from above.
+
+**Practical value.** The workflow separates real physical change, construction progress, temporary structures and
+model errors, so that model errors never turn into register changes. It directs inspection time to the few objects
+that need it and records every human judgement with an audit trail. It is a triage tool: **no overall model
+accuracy is claimed**, because the reviewed items are a purposive selection.
 
 ## At a glance
 
 | | |
 |---|---|
 | **Study area** | Leeuwesteyn, Leidsche Rijn, Utrecht · 250 × 250 m · EPSG:28992 (Amersfoort / RD New) |
-| **Data** | PDOK aerial imagery 2022 and 2026 (8 cm RGB, Beeldmateriaal Nederland) · BAG building register (Kadaster) |
-| **Model** | SAM 3 (`facebook/sam3`) via segment-geospatial, text prompt "building roof", no training, BAG never used as input |
+| **Data** | PDOK aerial imagery 2022 and 2026 (8 cm RGB, © Beeldmateriaal.nl, CC BY 4.0) · BAG building register (Kadaster, Public Domain Mark 1.0) |
+| **Model** | SAM 3 (`facebook/sam3`, Meta) via segment-geospatial, text prompt "building roof"; no training; BAG never used as input |
 | **Analyses** | temporal change detection 2022 → 2026 · BAG comparison (many-to-many) · prioritised review list |
 | **Outputs** | Jupyter notebook · interactive web map · QGIS project with an editable validation layer · HTML review tool |
-| **Human validation** | **18 of 81 review items** reviewed by me (17 distinct objects at 13 sites); counts only, **no accuracy claimed** |
-
-**Skills shown:** open geodata APIs (PDOK WMS, OGC API Features) · raster and vector processing in Python
-(rasterio, GeoPandas, GDAL) · GeoAI segmentation on a cloud GPU · spatial matching and data-quality assessment ·
-cartography and QGIS project design · human-in-the-loop validation with an audit trail · reproducible,
-documented workflows.
+| **Methods** | PDOK WMS and OGC API Features · rasterio, GeoPandas, GDAL · SAM 3 on a cloud GPU · tolerance-based spatial matching · union-find grouping · cartography in Matplotlib, Folium and QGIS |
 
 ## Contents
 
-1. [Why this matters](#1-why-this-matters)
-2. [Workflow](#2-workflow)
-3. [Key findings (automated)](#3-key-findings-automated)
-4. [Human validation and case studies](#4-human-validation-and-case-studies)
-5. [Explore the results](#5-explore-the-results)
-6. [Reproduce the analysis](#6-reproduce-the-analysis)
-7. [Limitations](#7-limitations)
-8. [Operational relevance and next steps](#8-operational-relevance-and-next-steps)
-9. [Repository structure](#9-repository-structure)
-10. [Licences and attribution](#10-licences-and-attribution)
-11. [AI-assisted development](#11-ai-assisted-development)
+1. [Workflow](#1-workflow)
+2. [Key findings (automated)](#2-key-findings-automated)
+3. [Human validation and case studies](#3-human-validation-and-case-studies)
+4. [Explore the results](#4-explore-the-results)
+5. [Reproduce the analysis](#5-reproduce-the-analysis)
+6. [Limitations](#6-limitations)
+7. [Operational relevance and next steps](#7-operational-relevance-and-next-steps)
+8. [Repository structure](#8-repository-structure)
+9. [Licences and attribution](#9-licences-and-attribution)
+10. [AI-assisted development](#10-ai-assisted-development)
 
 ---
 
-## 1. Why this matters
-
-Organisations that manage public real estate need building information that is **current, complete and
-reliable**. Finding out what changed on the ground (*mutatiedetectie*) is still largely manual: comparing aerial
-photos, registers and field visits. AI can do the first pass over many objects and point a person to the places
-that matter.
-
-- *Actualisatie:* signal new, demolished and rebuilt buildings.
-- *Datakwaliteit:* find register objects that the imagery does not confirm, and visible objects without a
-  registration.
-- *Beheer:* follow construction progress and temporary structures on one's own sites.
-- *Efficient review:* a reviewer checks 81 prioritised items instead of all 331 BAG pand and 63 AI roof instances.
-
-## 2. Workflow
+## 1. Workflow
 
 ```mermaid
 flowchart LR
@@ -103,10 +102,10 @@ flowchart LR
 | 5. Synthesis | Change typology, interactive map, validation workflow, summary figure. | No new analysis; earlier outputs are checksum-verified before and after. |
 | 6. Human validation | My review export is verified, backed up, synchronised with the QGIS layer and compared with the automated candidates, per item, object and site. | My exported CSV is the read-only source of truth. Nothing is completed or corrected; inconsistencies are flagged for my attention. Counts, never accuracy. |
 
-## 3. Key findings (automated)
+## 2. Key findings (automated)
 
 Everything in this section is an **automated candidate**. Human-validated findings are in
-[section 4](#4-human-validation-and-case-studies).
+[section 3](#3-human-validation-and-case-studies).
 
 [![Aerial imagery 2022 and 2026](docs/images/aerial_2022_vs_2026.jpg)](outputs/figures/aerial_2022_vs_2026.png)
 
@@ -118,7 +117,8 @@ Everything in this section is an **automated candidate**. Human-validated findin
 | 2026 | 34 | 0.502–0.787, mean 0.636 | median 182 m² |
 
 **Temporal change, 2022 → 2026 (40 groups).** The Phase 3 classes are kept as they are; the interpretation
-domain is derived from them by a fixed rule.
+domain is derived from them by a fixed rule. A *footprint mutation* is a change to a building's registered 2-D
+outline (new, demolished or extended); *mutation* is the term used in Dutch register maintenance.
 
 | Interpretation domain | Groups | Examples |
 |---|---:|---|
@@ -163,7 +163,7 @@ domain is derived from them by a fixed rule.
 
 [![BAG correspondence map 2026](docs/images/bag_correspondence_map_2026.jpg)](outputs/figures/bag_correspondence_map_2026.png)
 
-## 4. Human validation and case studies
+## 3. Human validation and case studies
 
 I checked **18 of the 81 review items** against the 2022 and 2026 imagery, the SAM 3 detections and BAG, in QGIS
 and on the interactive map. I entered my judgements in the review tool and exported them to
@@ -254,7 +254,7 @@ Listed in `outputs/human_validation/flags_for_reviewer.csv`. They are kept open,
   P008 = G23, P009 = G30, plus the plot P003) or a BAG pand (the rest of P001's terraced row: G2 contains P014,
   P016, P034, P035, P037 and P038; G1 = P021). My judgements may carry over, but they are not copied.
 
-## 5. Explore the results
+## 4. Explore the results
 
 ### Interactive map
 
@@ -315,7 +315,7 @@ Automated and human fields are kept apart, and the human fields start empty. My 
 review tool and copied verbatim into the QGIS layer by `qgis/sync_human_validation.py`, after read-only backups
 (kept locally). The sync refuses to overwrite values entered in QGIS.
 
-## 6. Reproduce the analysis
+## 5. Reproduce the analysis
 
 **Local analysis (no GPU needed).**
 
@@ -356,7 +356,7 @@ cd outputs && shasum -a 256 -c segmentation_2026_baseline.sha256 segmentation_20
 `python qgis/strip_project_login.py GeoChange_NL.qgz` before committing: QGIS stores the local login name in the
 file.
 
-## 7. Limitations
+## 6. Limitations
 
 - **No accuracy figures.** All unreviewed classes are candidates. The 18 validated items (17 objects at 13 sites)
   describe only themselves: a purposive, prioritised selection, one reviewer (me), not blind to the automated
@@ -376,7 +376,7 @@ file.
   thresholds were chosen on this single 250 × 250 m area. P001 shows how a wording threshold can mislead.
 - **Scores are not probabilities.** The model scores are uncalibrated confidences.
 
-## 8. Operational relevance and next steps
+## 7. Operational relevance and next steps
 
 - **For GIS professionals:** a reproducible pattern from automated candidates to a prioritised review with
   before/after evidence; structured judgements with stable IDs, backups and a sync log, usable in QGIS, a browser
@@ -385,10 +385,10 @@ file.
 - **For asset-information management:** in the reviewed items (17 objects at 13 sites) the changes were mostly
   real and **already in BAG**. The value lies in confirming that the register is in step with the ground; in
   separating physical change, construction progress, temporary structures and model errors, so that model errors
-  never become register mutations; and in directing inspection time to the few objects that need another source,
+  never become register changes; and in directing inspection time to the few objects that need another source,
   such as P002.
-- **For an organisation like the Rijksvastgoedbedrijf** (inspiration only; no internal data or knowledge used): a
-  pipeline like this could take the first pass over each new aerial-photo year, provided that the AI is used for
+- **For organisations managing large real-estate portfolios:** a pipeline like this could take the first pass over
+  each new aerial-photo year, provided that the AI is used for
   triage (one of the two High-priority items was a model error), the human step is designed in, accuracy is
   measured on a random, independently validated sample, and the organisation's own asset registers are added to
   PDOK and BAG.
@@ -407,10 +407,11 @@ file.
 6. **Integrate into a workflow:** feed validated results back into the thresholds and present candidates in
    existing GIS or asset-management tools, with an audit trail of human decisions.
 
-## 9. Repository structure
+## 8. Repository structure
 
 ```
-README.md, LICENSE, LICENSES.md   overview, MIT licence (code), licence and attribution overview
+README.md, LICENSE, LICENSES.md   overview, MIT licence (my code), licence and attribution overview
+licenses/                         verbatim licence texts: SAM License (Meta), CC BY 4.0
 geochange_nl.ipynb                main notebook, Phases 1–6 (light copy: JPEG figure previews)
 segmentation_colab.ipynb          Google Colab GPU notebook: SAM 3 segmentation
 segmentation_colab_2022_cells.py  2022 run cells for an open Colab session
@@ -434,20 +435,24 @@ docs/portfolio_samenvatting_nl.md Dutch portfolio summary
 docs/images/                      web-sized figure copies for this README
 ```
 
-## 10. Licences and attribution
+## 9. Licences and attribution
+
+I license only my own work. Third-party material keeps its licence, and I grant no licence for model-derived
+outputs whose status is uncertain.
 
 | Part | Licence |
 |---|---|
 | My source code | [MIT](LICENSE) |
-| My documentation, figures, maps and analysis results | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Aerial imagery (also inside figures, close-ups, map and review tool) | CC BY 4.0, attribution **"Beeldmateriaal.nl"** |
+| My documentation, figure design and manual validation judgements | [CC BY 4.0](licenses/CC-BY-4.0.txt) (my own contribution only) |
+| Aerial imagery (also inside figures, close-ups, map and review tool) | CC BY 4.0, attribution **"Beeldmateriaal.nl"**; changes: tiled download, clipping, resampling, re-encoding, overlays |
 | BAG | Public Domain Mark 1.0 (Kadaster via PDOK) |
-| SAM 3 | Meta's [SAM License](https://github.com/facebookresearch/sam3/blob/main/LICENSE); **no weights or SAM code included**; this project acknowledges the use of SAM 3 |
+| SAM 3 | Meta's SAM License, copy in [`licenses/SAM_LICENSE.txt`](licenses/SAM_LICENSE.txt); **no weights or SAM code included**; this project acknowledges the use of SAM 3 |
+| AI roof instances (SAM 3 outputs) and files that reproduce them | **no licence granted by me**: the SAM License does not define the status of model outputs; reuse follows the SAM License and the imagery attribution |
 | Basemaps (online only) | © OpenStreetMap contributors (ODbL); BRT Achtergrondkaart, Kadaster via PDOK (CC BY 4.0) |
 
-Details, scope and attribution wording: [LICENSES.md](LICENSES.md).
+Details, file lists and the redistribution status of each part: [LICENSES.md](LICENSES.md).
 
-## 11. AI-assisted development
+## 10. AI-assisted development
 
 - **Tools and data:** Python 3.11, GDAL 3.12, rasterio, GeoPandas, Shapely, pyproj, pyogrio, NumPy, pandas, SciPy,
   Matplotlib, Folium/Leaflet, Jupyter; QGIS 3.32 (PyQGIS). SAM 3 (Meta, `facebook/sam3`) through
@@ -465,4 +470,4 @@ Details, scope and attribution wording: [LICENSES.md](LICENSES.md).
 
 ---
 
-*Dutch summary for recruiters and colleagues: [docs/portfolio_samenvatting_nl.md](docs/portfolio_samenvatting_nl.md).*
+*Nederlandstalige samenvatting: [docs/portfolio_samenvatting_nl.md](docs/portfolio_samenvatting_nl.md).*
