@@ -1,14 +1,14 @@
 # GeoChange NL: AI-ondersteunde veranderingsdetectie van gebouwen uit luchtfoto's
 
-*GeoAI-project gericht op het detecteren van veranderingen aan gebouwen, het beoordelen van ruimtelijke
-datakwaliteit en het ondersteunen van vastgoedinformatiebeheer. De volledige Engelstalige documentatie staat in de
+*GeoAI-project gericht op het detecteren van veranderingen aan gebouwen met behulp van luchtfoto's en het
+beoordelen van de kwaliteit van ruimtelijke gegevens. De volledige Engelstalige documentatie staat in de
 [README](../README.md).*
 
 ## Doel
 
-Organisaties die gebouwen beheren hebben actuele en volledige registergegevens nodig. Nieuwe luchtfoto's met de
-hand naast een register leggen kost veel tijd. In dit project doet AI de eerste ronde en neemt een mens het
-besluit. Ik zoek veranderingen aan gebouwen op twee manieren:
+Gebouwregistraties moeten actueel en volledig zijn. Nieuwe luchtfoto's met de hand naast een register leggen
+kost veel tijd. In dit project doet AI de eerste ronde en neemt een mens het besluit. Ik zoek veranderingen
+aan gebouwen op twee manieren:
 
 - door luchtfoto's uit 2022 en 2026 met elkaar te vergelijken;
 - door AI-detecties te vergelijken met de Basisregistratie Adressen en Gebouwen (BAG).
@@ -108,15 +108,15 @@ Voor GIS-werk laat het project een reproduceerbare keten zien van AI-kandidaat n
 voor/na-beeld, vaste keuzelijsten, stabiele ID's en een audittrail. De keten werkt in QGIS, in de browser en in
 een spreadsheet.
 
-Voor vastgoedinformatiebeheer zit de waarde vooral in het bevestigen dat het register actueel is, in het uit
+Voor het bijhouden van gebouwregistraties zit de waarde vooral in het bevestigen dat het register actueel is, in het uit
 elkaar houden van fysieke verandering, bouwvoortgang, tijdelijke bouwwerken en modelfouten (zodat een modelfout
 nooit tot een registermutatie leidt) en in het richten van inspectietijd op de enkele objecten die een andere
 bron nodig hebben.
 
-Een organisatie met een grote vastgoedportefeuille zou zo'n keten kunnen gebruiken voor een eerste selectie bij
+Een organisatie die gebouwinformatie voor een groot gebied bijhoudt, zou zo'n keten kunnen gebruiken voor een eerste selectie bij
 elke nieuwe luchtfotojaargang, onder vier voorwaarden: AI dient als triage en niet als besluit; de menselijke
 stap is ingebouwd; de nauwkeurigheid wordt gemeten op een aselecte steekproef; en de keten wordt aangevuld met de
-eigen vastgoedregistraties.
+eigen gebouwgegevens.
 
 ## Opgeleverd
 

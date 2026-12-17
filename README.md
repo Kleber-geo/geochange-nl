@@ -16,8 +16,8 @@ Nederlandstalige samenvatting: [docs/portfolio_samenvatting_nl.md](docs/portfoli
 
 ## Summary
 
-Organisations that manage buildings need register data that is current and complete. Checking new aerial photos
-against a register by hand is slow, so in this project AI takes the first pass and a person makes the final
+Building registers need to be current and complete. Checking new aerial photos against a register by hand is
+slow, so in this project AI takes the first pass and a person makes the final
 judgement.
 
 For a 250 × 250 m residential area in Leidsche Rijn (Utrecht), I used SAM 3 to outline roofs in the 2022 and
@@ -355,15 +355,15 @@ before/after evidence. Judgements are stored under stable IDs with backups and a
 QGIS, a browser or a spreadsheet. It also handles details that real data require: many-to-many matching, a
 tolerance for roof lean, and the difference between a visible roof and a registered outline.
 
-For asset-information management, the reviewed changes were mostly real and already in BAG. In an area with an
+For building register maintenance, the reviewed changes were mostly real and already in BAG. In an area with an
 up-to-date register, the value lies less in finding register errors than in confirming that the register keeps
 pace with the ground, in separating physical change from construction progress, temporary structures and model
 errors, and in directing inspection time to the few objects that need another source, such as P002.
 
-An organisation managing a large real-estate portfolio could use a pipeline like this for a first pass over
-each new aerial-photo year, under four conditions: the AI is used for triage only (one of the two High-priority
+An organisation that maintains building information over a large area could use a pipeline like this for a
+first pass over each new aerial-photo year, under four conditions: the AI is used for triage only (one of the two High-priority
 items was a model error); the human step is part of the design; accuracy is measured on a random, independently
-validated sample; and the organisation's own asset registers are added to PDOK and BAG.
+validated sample; and the organisation's own building records are added to PDOK and BAG.
 
 Possible next steps:
 
@@ -376,7 +376,7 @@ Possible next steps:
 4. Use per-image flight metadata where available, and historical BAG versions.
 5. Scale up to larger areas on GPU infrastructure, with score calibration and performance monitoring per
    neighbourhood type.
-6. Feed validated results back into the thresholds, and present candidates in existing GIS or asset-management
+6. Feed validated results back into the thresholds, and present candidates in existing GIS or register-maintenance
    tools with an audit trail of human decisions.
 
 ## 8. Repository structure
