@@ -1,6 +1,6 @@
 # GeoChange NL
 
-### AI-assisted detection of building mutations in Dutch aerial imagery — with a human in the loop
+### AI-assisted detection of building change detection in Dutch aerial imagery — with a human in the loop
 
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Docs & figures: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20figures-CC%20BY%204.0-lightgrey.svg)](LICENSES.md)
