@@ -20,7 +20,7 @@ important ones myself.
 
 > [!NOTE]
 > Inspired by public-sector GeoAI, in particular the Rijksvastgoedbedrijf's use of AI on aerial photos to detect
-> building mutations (news item of 24 April 2025). This is **not** an official Rijksvastgoedbedrijf, Kadaster or
+> building change detection (news item of 24 April 2025). This is **not** an official Rijksvastgoedbedrijf, Kadaster or
 > PDOK project: it was not commissioned, reviewed or endorsed by them, and it uses no internal data.
 
 [![Project summary](docs/images/geochange_nl_summary.jpg)](outputs/figures/geochange_nl_summary.png)
