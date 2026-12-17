@@ -1,7 +1,8 @@
 # GeoChange NL: AI-ondersteunde veranderingsdetectie van gebouwen uit luchtfoto's
 
-*Onafhankelijk GeoAI-project over veranderingsdetectie van gebouwen, ruimtelijke datakwaliteit en
-vastgoedinformatiebeheer. De volledige Engelstalige documentatie staat in de [README](../README.md).*
+*GeoAI-project gericht op het detecteren van veranderingen aan gebouwen, het beoordelen van ruimtelijke
+datakwaliteit en het ondersteunen van vastgoedinformatiebeheer. De volledige Engelstalige documentatie staat in de
+[README](../README.md).*
 
 ## Doel
 
