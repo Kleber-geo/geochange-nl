@@ -1,0 +1,4 @@
+tolerance_m,pairs_within_tolerance,links,max_spurious_cov,min_link_cov,groups_footprint_agree,groups,class_1,class_2,class_3,class_4,class_5
+1.0,33,23,0.124,0.956,17,40,13,10,3,4,10
+2.0,33,23,0.272,0.997,17,40,13,10,3,4,10
+3.0,39,23,0.426,1.0,18,40,14,10,3,4,9

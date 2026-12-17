@@ -1,0 +1,11 @@
+# Google Colab (GPU) packages for segmentation_colab.ipynb, as recorded in
+# outputs/segmentation/segmentation_metadata.json (run of December 2026, Tesla T4).
+# The notebook installs them with:  %pip install -q "segment-geospatial[samgeo3]"
+# Pin these versions to reproduce the recorded run as closely as possible.
+segment-geospatial[samgeo3]==1.6.0
+sam3==0.1.4
+transformers==5.24.1
+huggingface-hub==1.33.0
+# torch 2.14.1+cu130 was pre-installed in the Colab runtime; install the matching CUDA build if needed.
+# SAM 3 weights (facebook/sam3) are gated on Hugging Face: request access and store a read token as the
+# Colab secret HF_TOKEN. Never write tokens into a notebook.

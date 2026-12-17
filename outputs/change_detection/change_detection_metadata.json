@@ -1,0 +1,55 @@
+{
+  "project": "GeoChange NL",
+  "phase": 3,
+  "task": "temporal building change detection 2022-2026",
+  "created_utc": "2026-12-14T12:57:14+00:00",
+  "inputs_sha256": {
+    "outputs/segmentation_2022/detected_buildings_2022.gpkg": "0fd3666bf5a1ef572da48de8035af1c60124d892e4d5e09e23bfd6c35b82f9a6",
+    "outputs/segmentation/detected_buildings_2026.gpkg": "1bddfb1b339d65dc97e85ac0d1299b9a0d80cfacbeb4fc8f89b475e5054f0775",
+    "data/processed/aerial_2022_16cm.tif": "71595d97fc75ad28baa2a94600e31a66e286081015d9e175b60f985aceac79df",
+    "data/processed/aerial_2026_16cm.tif": "86ee9e9abd5299fb4bb5f7406ff7fba5adda6542d1d1aca6da19a3fef8e84f3e",
+    "outputs/segmentation/segmentation_metadata.json": "9d04b98fa98261d8b7c5568e806355e6ebc49b9c4cc3ebfb1ee6d887fce525d2",
+    "outputs/segmentation_2022/segmentation_metadata_2022.json": "b86f4f2aff61a33869b18de524de5e3bf786f06353dc9ee95644ec85730c415b"
+  },
+  "parameters": {
+    "tolerance_m": 2.0,
+    "tolerances_tested": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "link_min_coverage": 0.5,
+    "agree_coverage": 0.8,
+    "min_change_m2": 20.0,
+    "shift_m": 2.0,
+    "sim_same": 0.7,
+    "sim_changed": 0.4,
+    "edge_m": 0.5,
+    "min_evidence_m2": 5.0,
+    "small_object_m2": 50.0
+  },
+  "image_similarity": "max Pearson r of grey values within the (shrunk) region over shifts up to shift_m",
+  "counts": {
+    "detections_2022": 29,
+    "detections_2026": 34,
+    "pairs": 33,
+    "links": 23,
+    "groups": 40,
+    "classes": {
+      "Likely unchanged": 13,
+      "Potential new construction": 10,
+      "Potential demolition": 3,
+      "Potential modification": 4,
+      "Uncertain / segmentation inconsistency": 10
+    },
+    "relations": {
+      "1:1": 18,
+      "0:1": 14,
+      "1:0": 6,
+      "3:1": 1,
+      "2:1": 1
+    }
+  },
+  "bag_used": false,
+  "note": "All classes are candidates that require manual validation (manual_validation_2022_2026.csv)."
+}

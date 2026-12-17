@@ -1,0 +1,90 @@
+{
+  "source": "PDOK Luchtfoto RGB (Beeldmateriaal Nederland), WMS",
+  "service_url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+  "layer": "2022_orthoHR",
+  "acquisition_year": 2022,
+  "acquisition_date_note": "Exact flight date not exposed by the WMS (no GetFeatureInfo)",
+  "downloaded_utc": "2026-12-14T11:34:33+00:00",
+  "original_8cm": {
+    "file": "data/raw/aerial_2022_orthoHR.tif",
+    "sha256": "0ccbc1755e395e2a4f11f01291a47625f959c117d3bfe1638a3eba8c5b83a36b",
+    "resolution_m": 0.08
+  },
+  "full_16cm": {
+    "file": "data/processed/aerial_2022_16cm.tif",
+    "sha256": "71595d97fc75ad28baa2a94600e31a66e286081015d9e175b60f985aceac79df",
+    "size_px": [
+      1562,
+      1562
+    ],
+    "resolution_m": 0.16005121638924458,
+    "resampling": "average",
+    "bounds": [
+      133500.0,
+      456000.0,
+      133750.0,
+      456250.0
+    ],
+    "crs": "EPSG:28992",
+    "grid_template": "data/processed/aerial_2026_16cm.tif",
+    "grid_identical_to_2026": true
+  },
+  "registration_check_vs_2026_8cm": {
+    "shift_rows": 11,
+    "shift_cols": 3,
+    "shift_east_m": 0.24,
+    "shift_north_m": -0.88,
+    "peak_strength": 35.3,
+    "local_windows_reliable": [
+      {
+        "window": "r0c1",
+        "south_m": 1.84,
+        "east_m": 0.4,
+        "strength": 50.2
+      },
+      {
+        "window": "r0c3",
+        "south_m": 1.2,
+        "east_m": 0.32,
+        "strength": 22.1
+      },
+      {
+        "window": "r1c2",
+        "south_m": 1.04,
+        "east_m": 0.24,
+        "strength": 19.2
+      },
+      {
+        "window": "r1c3",
+        "south_m": 1.2,
+        "east_m": 0.32,
+        "strength": 19.1
+      },
+      {
+        "window": "r2c2",
+        "south_m": 0.96,
+        "east_m": 0.24,
+        "strength": 31.0
+      },
+      {
+        "window": "r2c3",
+        "south_m": 1.28,
+        "east_m": -0.16,
+        "strength": 31.1
+      },
+      {
+        "window": "r3c1",
+        "south_m": 0.48,
+        "east_m": 0.24,
+        "strength": 16.1
+      },
+      {
+        "window": "r3c2",
+        "south_m": 1.76,
+        "east_m": -0.4,
+        "strength": 62.3
+      }
+    ],
+    "interpretation": "Ground features within ~0.5 m; taller roofs up to ~1.8 m further south in 2022 (relief displacement from different flight geometry). No shift applied; match objects with tolerance."
+  }
+}

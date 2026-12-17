@@ -1,0 +1,40 @@
+[
+ {
+  "synced_utc": "20261214T204225Z",
+  "source_csv": "outputs/validation/human_validation_results.csv",
+  "source_csv_sha256": "a08a2df66d14df7183dc5385a914bc994bde3b57727c0197a1fbc7a55e6b8494",
+  "csv_backup": "outputs/validation/backups/human_validation_results_a08a2df66d14.csv",
+  "gpkg_backup_before_sync": "outputs/validation/backups/human_validation_before_sync_20261214T204225Z.gpkg",
+  "items_with_human_entries": [
+   "P001",
+   "P002",
+   "G1",
+   "G5",
+   "G8",
+   "G12",
+   "G16",
+   "G37",
+   "G39",
+   "G7",
+   "G18",
+   "G10",
+   "G40",
+   "G2",
+   "P004",
+   "P006",
+   "P008",
+   "P009"
+  ],
+  "field_values_written": 90,
+  "fields": {
+   "human_change_type": "validated_change_type",
+   "human_bag_assessment": "validated_bag_assessment",
+   "human_register_action": "recommended_register_action",
+   "human_confidence": "validation_confidence",
+   "human_notes": "validation_notes",
+   "reviewer": "reviewer",
+   "review_date": "validation_date"
+  },
+  "validation_status": "not set (not part of the review-tool export)"
+ }
+]

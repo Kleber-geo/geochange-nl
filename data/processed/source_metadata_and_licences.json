@@ -1,0 +1,40 @@
+{
+  "retrieved_utc": "2026-12-14",
+  "note": "Exact flight dates for the study area are NOT available in any metadata we could access: the WMS exposes only the yearly layer, has no GetFeatureInfo, and the dataset metadata gives only a national acquisition window.",
+  "imagery": {
+    "2022_orthoHR": {
+      "metadata_uuid": "cd9b7810-054e-4c8a-94dc-c9cf35a30f1d",
+      "title": "Luchtfoto Beeldmateriaal 2022 7,5cm RGB open data",
+      "temporal_extent": [
+        "2022-01-01",
+        "2022-06-01"
+      ],
+      "licence": "CC BY 4.0 (Naamsvermelding verplicht, Beeldmateriaal.nl)",
+      "file": "data/raw/metadata/ngr_luchtfoto_2022_orthoHR.xml"
+    },
+    "2026_orthoHR": {
+      "metadata_uuid": "4d8e14a9-302c-48e7-a0ee-1b23ed2a2122",
+      "title": "Luchtfoto Beeldmateriaal 2026 5cm / 8cm RGB open data",
+      "temporal_extent": [
+        "2026-01-01",
+        "2026-06-01"
+      ],
+      "licence": "CC BY 4.0 (Naamsvermelding verplicht, Beeldmateriaal.nl)",
+      "file": "data/raw/metadata/ngr_luchtfoto_2026_orthoHR.xml"
+    }
+  },
+  "bag": {
+    "licence": "Public Domain Mark 1.0",
+    "snapshot_downloaded_utc": "2026-12-11T19:17:18+00:00",
+    "file": "data/raw/metadata/pdok_bag_ogc_landing.json"
+  },
+  "models": {
+    "facebook/sam3": "Hugging Face metadata: license \"other\" (custom Meta licence), gated access with manual approval; check the model card terms before reuse",
+    "segment-geospatial 1.6.0": "MIT"
+  },
+  "source_urls": {
+    "wms_capabilities": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities&version=1.3.0",
+    "ngr_record": "https://www.nationaalgeoregister.nl/geonetwork/srv/api/records/<uuid>/formatters/xml",
+    "bag_api": "https://api.pdok.nl/kadaster/bag/ogc/v2?f=json"
+  }
+}

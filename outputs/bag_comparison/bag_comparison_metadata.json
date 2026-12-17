@@ -1,0 +1,82 @@
+{
+  "project": "GeoChange NL",
+  "phase": 4,
+  "task": "BAG comparison and geographic data-quality assessment",
+  "created_utc": "2026-12-14T13:49:30+00:00",
+  "bag_retrieved": "2026-12-11",
+  "imagery_years": [
+    2022,
+    2026
+  ],
+  "inputs_sha256": {
+    "data/processed/bag_pand_aoi.gpkg": "e0cbd27704d172155ee18adcd95d22e1494e04a6f8b3c37fee953cdedcea71cd",
+    "data/raw/bag_pand_raw.gpkg": "afdb6596ec615b085b6b6ad2f3888d69cbe6956f53a1c09f45d80011f9c29215",
+    "outputs/segmentation_2022/detected_buildings_2022.gpkg": "0fd3666bf5a1ef572da48de8035af1c60124d892e4d5e09e23bfd6c35b82f9a6",
+    "outputs/segmentation/detected_buildings_2026.gpkg": "1bddfb1b339d65dc97e85ac0d1299b9a0d80cfacbeb4fc8f89b475e5054f0775",
+    "outputs/change_detection/change_candidates_2022_2026.gpkg": "bc21277e45bdd1d6407de2d7d314ad48b3052dd9054214383e16364fe4c36145",
+    "data/processed/aerial_2022_16cm.tif": "71595d97fc75ad28baa2a94600e31a66e286081015d9e175b60f985aceac79df",
+    "data/processed/aerial_2026_16cm.tif": "86ee9e9abd5299fb4bb5f7406ff7fba5adda6542d1d1aca6da19a3fef8e84f3e",
+    "data/raw/aerial_2022_orthoHR.tif": "0ccbc1755e395e2a4f11f01291a47625f959c117d3bfe1638a3eba8c5b83a36b",
+    "data/raw/aerial_2026_orthoHR.tif": "1be95a9b8f497991571a82e85cbf8a6173ab374158eed5dfa794ed2c9f7f9dbb"
+  },
+  "parameters": {
+    "tol_m": 2.0,
+    "tolerances_tested": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "link_share": 0.5,
+    "good": 0.8,
+    "partial": 0.2,
+    "min_inside": 0.25,
+    "small_m2": 30.0,
+    "temp_max_m2": 100.0,
+    "sim_same": 0.7,
+    "sim_changed": 0.4,
+    "shift_m": 2.0
+  },
+  "counts": {
+    "bag": 331,
+    "ai_2026": 34,
+    "links": 123,
+    "correspondence_groups": 30,
+    "bag_review": {
+      "Not assessable (study-area edge)": 2,
+      "Good spatial correspondence": 117,
+      "Partial correspondence / possible geometry discrepancy": 12,
+      "BAG building not detected by AI (unverified)": 134,
+      "Construction status or acquisition-date discrepancy": 66
+    },
+    "ai_review": {
+      "Good spatial correspondence": 28,
+      "AI structure without BAG footprint (unverified)": 1,
+      "Construction status or acquisition-date discrepancy": 3,
+      "Temporary structure or uncertain object": 2
+    },
+    "phase3_change_types": {
+      "no change": 13,
+      "AI segmentation error": 4,
+      "uncertain object": 4,
+      "geometric mutation (new building)": 4,
+      "construction status change / roof characteristic change": 4,
+      "geometric mutation (new building under construction)": 3,
+      "temporary structure": 2,
+      "AI segmentation inconsistency": 2,
+      "geometric mutation (demolition)": 1,
+      "temporary structure or unregistered object": 1,
+      "geometric mutation (redevelopment)": 1,
+      "possible unregistered structure": 1
+    },
+    "priority": {
+      "Low": 177,
+      "Medium": 39,
+      "High": 2
+    },
+    "validation_items": 81,
+    "preliminary_interpretations": 14
+  },
+  "note": "Automated categories are candidates. No accuracy is reported: BAG is not a reference for roof detections and no manual validation has been done yet."
+}

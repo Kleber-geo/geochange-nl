@@ -1,0 +1,16 @@
+review_ids,type,for your attention
+all,completeness,"""reviewer"" is empty for 18 of 18 reviewed items. Left empty; add it in the review tool if wanted."
+all,completeness,"""review_date"" is empty for 18 of 18 reviewed items. Left empty; add it in the review tool if wanted."
+P001,automated wording,"Your note says the building was detected in 2022; the automated reason says ""not detected in 2022 either"". The data support your note: 2022 AI coverage of this pand is 0.787, just below the 0.8 threshold behind that wording, and it belongs to group G2 (2022 instance 14). The automated text is a threshold artefact. Your entry is unchanged."
+P002,possible tension,"Change type ""cannot determine from imagery"", while the note describes an object absent in 2022 and present in 2026, i.e. a physical change of unknown type. This may be intended (function and BAG eligibility unknown). Your note calls it rectangular; the AI-assistant preliminary note called it oval. Please confirm."
+G5,context,"Your note says no separate BAG footprint; Phase 4 links this item to BAG 0344100000159481 (current: 1× Bouw gestart (bouwjaar 2025); removed: none). Consistent if the structure is not that registered building, as your note implies. No action taken."
+P002,coverage,"The same AI roof instance also appears in unreviewed item(s) G19 (AI2026 #20). Not completed here; your judgement may carry over, but that is your decision."
+G1,coverage,"A BAG pand of this item is also (part of) unreviewed item(s) P021. Not completed here; your judgement may carry over, but that is your decision."
+G8,coverage,"The same AI roof instance also appears in unreviewed item(s) P003 (AI2026 #10); P007 (AI2022 #19, AI2022 #28, AI2022 #29, AI2026 #10). The same BAG pand is linked to unreviewed G23, G30. Not completed here; your judgement may carry over, but that is your decision."
+G2,coverage,"A BAG pand of this item is also (part of) unreviewed item(s) P014, P016, P034, P035, P037, P038. Not completed here; your judgement may carry over, but that is your decision."
+P008,coverage,"The same AI roof instance also appears in unreviewed item(s) G23 (AI2026 #24); P003 (AI2026 #24). The same BAG pand is linked to unreviewed G30, P007. Not completed here; your judgement may carry over, but that is your decision."
+P009,coverage,"The same AI roof instance also appears in unreviewed item(s) G30 (AI2026 #30); P003 (AI2026 #30). The same BAG pand is linked to unreviewed G23, P007. Not completed here; your judgement may carry over, but that is your decision."
+"P004, P006",informational,The same note text is used for 2 items. Fine if each item was checked individually.
+"G8, P008, P009",informational,The same note text is used for 3 items. Fine if each item was checked individually.
+"G12, G16, G39, G10, G40",informational,The same note text is used for 5 items. Fine if each item was checked individually.
+"G7, G18",informational,The same note text is used for 2 items. Fine if each item was checked individually.

@@ -1,0 +1,43 @@
+{
+  "project": "GeoChange NL",
+  "study_area": {
+    "name": "Leeuwesteyn, Leidsche Rijn, Utrecht",
+    "bbox": [
+      133500.0,
+      456000.0,
+      133750.0,
+      456250.0
+    ],
+    "size_m": 250,
+    "crs": "EPSG:28992"
+  },
+  "aerial_imagery": {
+    "source": "PDOK Luchtfoto RGB (Beeldmateriaal Nederland), WMS",
+    "service_url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+    "layer": "2026_orthoHR",
+    "acquisition_year": 2026,
+    "acquisition_date_note": "Exact flight date not exposed by the WMS (no GetFeatureInfo)",
+    "resolution_m": 0.08,
+    "bands": "RGB (uint8)",
+    "format_from_service": "image/jpeg (lossy)",
+    "file": "data/raw/aerial_2026_orthoHR.tif",
+    "downloaded_utc": "2026-12-11T19:17:20+00:00"
+  },
+  "building_footprints": {
+    "source": "BAG (Basisregistratie Adressen en Gebouwen), Kadaster, via PDOK OGC API Features v2",
+    "service_url": "https://api.pdok.nl/kadaster/bag/ogc/v2/collections/pand/items",
+    "crs": "EPSG:28992",
+    "features_downloaded": 338,
+    "features_kept": 331,
+    "removed_statuses": [
+      "Pand gesloopt",
+      "Niet gerealiseerd pand",
+      "Pand ten onrechte opgevoerd"
+    ],
+    "files": [
+      "data/raw/bag_pand_raw.gpkg",
+      "data/processed/bag_pand_aoi.gpkg"
+    ],
+    "downloaded_utc": "2026-12-11T19:17:18+00:00"
+  }
+}

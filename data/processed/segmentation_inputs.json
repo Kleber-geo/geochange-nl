@@ -1,0 +1,39 @@
+{
+  "original_8cm": {
+    "file": "data/raw/aerial_2026_orthoHR.tif",
+    "sha256": "1be95a9b8f497991571a82e85cbf8a6173ab374158eed5dfa794ed2c9f7f9dbb",
+    "resolution_m": 0.08
+  },
+  "full_16cm": {
+    "file": "data/processed/aerial_2026_16cm.tif",
+    "sha256": "86ee9e9abd5299fb4bb5f7406ff7fba5adda6542d1d1aca6da19a3fef8e84f3e",
+    "size_px": [
+      1562,
+      1562
+    ],
+    "resolution_m": 0.16005121638924458,
+    "resampling": "average",
+    "bounds": [
+      133500.0,
+      456000.0,
+      133750.0,
+      456250.0
+    ],
+    "crs": "EPSG:28992"
+  },
+  "subset_16cm": {
+    "file": "data/processed/aerial_2026_16cm_subset.tif",
+    "sha256": "66825e7da60dcad94138c18e4e2473368fc56b5dc2c1aa28248efc331a9f6a32",
+    "bounds": [
+      133569.942,
+      456120.038,
+      133669.974,
+      456220.07
+    ],
+    "size_px": [
+      625,
+      625
+    ]
+  },
+  "bag_used_for_segmentation": false
+}

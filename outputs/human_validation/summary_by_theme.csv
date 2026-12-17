@@ -1,0 +1,23 @@
+theme,category,items,distinct_objects,distinct_sites,review_ids
+Physical change,new building or extension,11,11,9,"G8, G12, G16, G37, G39, G10, G40, P004, P006, P008, P009"
+Physical change,demolition or removal,2,2,2,"G1, G5"
+Temporary structure,temporary structure (site cabins),2,2,1,"G7, G18"
+AI omission,"labelled ""missed building"" by the reviewer",2,1,1,"P001, G2"
+AI omission,"standing in 2026 per reviewer, but no 2026 AI instance",4,3,3,"P001, G2, P004, P006"
+False detection,"labelled ""false detection"" by the reviewer",0,0,0,
+Uncertainty,change type: cannot determine from imagery,1,1,1,P002
+Uncertainty,confidence: high,6,5,3,"P001, G1, G8, G2, P008, P009"
+Uncertainty,confidence: medium,12,12,10,"P002, G5, G12, G16, G37, G39, G7, G18, G10, G40, P004, P006"
+Uncertainty,confidence: low,0,0,0,
+BAG consistency,BAG consistent with 2026 image,14,13,11,"P001, G1, G8, G12, G16, G37, G39, G10, G40, G2, P004, P006, P008, P009"
+BAG consistency,BAG footprint geometry differs from image,0,0,0,
+BAG consistency,BAG status not (yet) consistent with image,0,0,0,
+BAG consistency,object visible but not in BAG,1,1,1,P002
+BAG consistency,BAG object not visible in 2026 image,0,0,0,
+BAG consistency,not applicable,3,3,1,"G5, G7, G18"
+BAG consistency,cannot determine,0,0,0,
+Register action,none,17,16,12,"P001, G1, G5, G8, G12, G16, G37, G39, G7, G18, G10, G40, G2, P004, P006, P008, P009"
+Register action,check status,0,0,0,
+Register action,check geometry,0,0,0,
+Register action,check existence / registration,1,1,1,P002
+Register action,field visit needed,0,0,0,

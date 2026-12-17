@@ -1,0 +1,62 @@
+# GeoChange NL — files that stay local and are never published
+
+# --- Operating system and editor files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Python and Jupyter caches ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# --- AI-assistant working files (local paths and session notes; AI assistance is documented in README §11) ---
+CLAUDE.md
+.claude/
+
+# --- Secrets and credentials (Hugging Face tokens belong in a Colab secret, never in files) ---
+.env
+.env.*
+*.token
+*token*.txt
+.huggingface/
+.netrc
+*.pem
+*.key
+
+# --- Model weights and caches (SAM 3 weights are gated and must not be redistributed here) ---
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+checkpoints/
+hf_cache/
+.cache/
+
+# --- Local-only material: the complete notebook with full-resolution outputs, backups, test scripts ---
+local/
+
+# --- Local safety copies of the manual validation (the originals are published) ---
+outputs/validation/backups/
+
+# --- GIS side files written by QGIS / GDAL ---
+*.aux.xml
+*.gpkg-wal
+*.gpkg-shm
+*.gpkg-journal
+*.qgs~
+*.qgz~
+*.qgd
+*.qgz.tmp
+*_attachments.zip
+
+# --- Temporary and scratch files ---
+*.tmp
+*.bak
+*.log
+scratch/
+tmp/

@@ -1,0 +1,6 @@
+cls,class_name,groups,detections_2022,detections_2026,area_2022_m2,area_2026_m2
+1,Likely unchanged,13,14,13,3966.6,4064.1
+2,Potential new construction,10,3,10,101.0,1157.5
+3,Potential demolition,3,3,0,2589.8,0.0
+4,Potential modification,4,4,4,1267.3,1128.6
+5,Uncertain / segmentation inconsistency,10,5,7,1009.6,989.3

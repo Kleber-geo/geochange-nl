@@ -1,0 +1,8 @@
+field,kind,filled,empty
+human_change_type,drop-down,18,0
+human_bag_assessment,drop-down,18,0
+human_register_action,drop-down,18,0
+human_confidence,drop-down,18,0
+human_notes,free text,18,0
+reviewer,free text,0,18
+review_date,date,0,18

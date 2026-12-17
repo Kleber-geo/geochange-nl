@@ -1,0 +1,90 @@
+{
+  "project": "GeoChange NL",
+  "phase": 2,
+  "task": "text-prompted building instance segmentation",
+  "created_utc": "2026-12-14T11:23:51+00:00",
+  "model": {
+    "model": "SAM 3",
+    "library": "segment-geospatial (SamGeo3)",
+    "backend": "meta",
+    "model_id": "facebook/sam3",
+    "confidence_threshold": 0.5,
+    "mask_threshold": "not used by the meta backend"
+  },
+  "package_versions": {
+    "segment-geospatial": "1.6.0",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "sam3": "0.1.4",
+    "huggingface-hub": "1.33.0",
+    "groundingdino-py": null
+  },
+  "gpu": "Tesla T4",
+  "text_prompt": "building roof",
+  "bag_used_as_prompt_or_input": false,
+  "input_image": {
+    "file": "aerial_2026_16cm.tif",
+    "sha256": "86ee9e9abd5299fb4bb5f7406ff7fba5adda6542d1d1aca6da19a3fef8e84f3e",
+    "processing_resolution_m": 0.16005121638924458,
+    "crs": "EPSG:28992",
+    "source": "PDOK Luchtfoto RGB 2026_orthoHR (8 cm), resampled (average) to ~16 cm"
+  },
+  "inference": {
+    "tile_size_px": 1024,
+    "min_overlap_px": 128,
+    "tile_merge": "each tile keeps only detections whose mask centre lies in its core region; no masks are merged",
+    "duplicate_removal_iou": 0.7,
+    "min_area_m2": 3.0,
+    "min_size_px": 117
+  },
+  "scores": "per-instance confidence scores as returned by the model (column \"score\")",
+  "results_full_area": {
+    "n_tiles": 4,
+    "tile_grid_starts_px": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        538
+      ],
+      [
+        538,
+        0
+      ],
+      [
+        538,
+        538
+      ]
+    ],
+    "detections_owned": 34,
+    "removed_as_duplicates": 0,
+    "instances_final": 34,
+    "seconds": 4.1,
+    "files": {
+      "instances_tif": "building_instances_2026.tif",
+      "polygons_gpkg": "detected_buildings_2026.gpkg",
+      "preview_png": "segmentation_preview_2026.png"
+    }
+  },
+  "results_test_subset": {
+    "n_tiles": 1,
+    "tile_grid_starts_px": [
+      [
+        0,
+        0
+      ]
+    ],
+    "detections_owned": 15,
+    "removed_as_duplicates": 0,
+    "instances_final": 15,
+    "seconds": 0.8,
+    "files": {
+      "instances_tif": "building_instances_2026_subset.tif",
+      "polygons_gpkg": "detected_buildings_2026_subset.gpkg",
+      "preview_png": "segmentation_preview_2026_subset.png"
+    },
+    "image": "aerial_2026_16cm_subset.tif"
+  }
+}

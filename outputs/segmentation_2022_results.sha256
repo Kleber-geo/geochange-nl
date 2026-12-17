@@ -1,0 +1,7 @@
+# GeoChange NL — 2022 segmentation results (SAM 3, meta, 'building roof', settings from 2026 baseline), frozen 2026-12-14
+# Verify with: cd outputs && shasum -a 256 -c segmentation_2022_results.sha256
+56ddf0aa7b6afdc5f3ff334929e883511bccf1726993c73ab21373eaf84f9981  geochange_segmentation_2022.zip
+9c076c73282b6d1ef044be83cad91d0a276f6cb6e047f3fa1f61caaaba9ce9d1  segmentation_2022/building_instances_2022.tif
+0fd3666bf5a1ef572da48de8035af1c60124d892e4d5e09e23bfd6c35b82f9a6  segmentation_2022/detected_buildings_2022.gpkg
+b86f4f2aff61a33869b18de524de5e3bf786f06353dc9ee95644ec85730c415b  segmentation_2022/segmentation_metadata_2022.json
+a63425f83fd743f64af2efd1930a974ef044a2f4cf50cf51db41574ada0ff6be  segmentation_2022/segmentation_preview_2022.png

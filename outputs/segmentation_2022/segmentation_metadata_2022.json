@@ -1,0 +1,91 @@
+{
+  "project": "GeoChange NL",
+  "phase": 2,
+  "task": "text-prompted building instance segmentation",
+  "year": 2022,
+  "created_utc": "2026-12-14T12:41:15+00:00",
+  "model": {
+    "model": "SAM 3",
+    "library": "segment-geospatial (SamGeo3)",
+    "backend": "meta",
+    "model_id": "facebook/sam3",
+    "confidence_threshold": 0.5,
+    "mask_threshold": "not used by the meta backend"
+  },
+  "package_versions": {
+    "segment-geospatial": "1.6.0",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "sam3": "0.1.4",
+    "huggingface-hub": "1.33.0",
+    "groundingdino-py": null
+  },
+  "package_versions_identical_to_baseline": true,
+  "gpu": "Tesla T4",
+  "text_prompt": "building roof",
+  "bag_used_as_prompt_or_input": false,
+  "input_image": {
+    "file": "aerial_2022_16cm.tif",
+    "sha256": "71595d97fc75ad28baa2a94600e31a66e286081015d9e175b60f985aceac79df",
+    "processing_resolution_m": 0.16005121638924458,
+    "crs": "EPSG:28992",
+    "grid": "identical to aerial_2026_16cm.tif",
+    "source": "PDOK Luchtfoto RGB 2022_orthoHR (8 cm), resampled (average) to ~16 cm"
+  },
+  "inference": {
+    "tile_size_px": 1024,
+    "min_overlap_px": 128,
+    "tile_merge": "each tile keeps only detections whose mask centre lies in its core region; no masks are merged",
+    "duplicate_removal_iou": 0.7,
+    "min_area_m2": 3.0,
+    "min_size_px": 117
+  },
+  "settings_from_baseline": {
+    "prompt": "building roof",
+    "backend": "meta",
+    "confidence_threshold": 0.5,
+    "tile_size_px": 1024,
+    "min_overlap_px": 128,
+    "min_area_m2": 3.0,
+    "min_size_px": 117,
+    "duplicate_removal_iou": 0.7,
+    "processing_resolution_m": 0.16005121638924458
+  },
+  "baseline_reference": {
+    "file": "segmentation/segmentation_metadata.json (2026)",
+    "sha256": "9d04b98fa98261d8b7c5568e806355e6ebc49b9c4cc3ebfb1ee6d887fce525d2",
+    "model_id": "facebook/sam3",
+    "created_utc": "2026-12-14T11:23:51+00:00"
+  },
+  "scores": "per-instance confidence scores as returned by the model (column \"score\")",
+  "results_full_area": {
+    "n_tiles": 4,
+    "tile_grid_starts_px": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        538
+      ],
+      [
+        538,
+        0
+      ],
+      [
+        538,
+        538
+      ]
+    ],
+    "detections_owned": 29,
+    "removed_as_duplicates": 0,
+    "instances_final": 29,
+    "seconds": 3.4,
+    "files": {
+      "instances_tif": "building_instances_2022.tif",
+      "polygons_gpkg": "detected_buildings_2022.gpkg",
+      "preview_png": "segmentation_preview_2022.png"
+    }
+  }
+}

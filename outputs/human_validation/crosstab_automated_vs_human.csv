@@ -1,0 +1,8 @@
+automated_result,cannot determine from imagery,physical change: demolition or removal,physical change: new building or extension,segmentation error: missed building (omission),temporary structure
+AI structure without BAG footprint (unverified),1,0,0,0,0
+BAG building not detected by AI (unverified),0,0,2,1,0
+Construction status or acquisition-date discrepancy,0,0,2,0,0
+physical change with footprint mutation,0,2,5,0,0
+segmentation error,0,0,0,1,0
+temporary structure,0,0,0,0,2
+uncertain,0,0,2,0,0

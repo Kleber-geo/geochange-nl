@@ -1,0 +1,44 @@
+{
+ "phase": 6,
+ "source_csv": "outputs/validation/human_validation_results.csv",
+ "source_csv_sha256": "a08a2df66d14df7183dc5385a914bc994bde3b57727c0197a1fbc7a55e6b8494",
+ "items_total": 81,
+ "items_reviewed": 18,
+ "reviewed_ids": [
+  "P001",
+  "P002",
+  "G1",
+  "G5",
+  "G8",
+  "G12",
+  "G16",
+  "G37",
+  "G39",
+  "G7",
+  "G18",
+  "G10",
+  "G40",
+  "G2",
+  "P004",
+  "P006",
+  "P008",
+  "P009"
+ ],
+ "distinct_objects_reviewed": 17,
+ "distinct_sites_reviewed": 13,
+ "comparison_counts": {
+  "agrees with the automated candidate": 13,
+  "resolves an automated \"uncertain\"": 2,
+  "records a different aspect (both true)": 2,
+  "left open by the reviewer": 1
+ },
+ "human_change_type_counts": {
+  "physical change: new building or extension": 11,
+  "segmentation error: missed building (omission)": 2,
+  "physical change: demolition or removal": 2,
+  "temporary structure": 2,
+  "cannot determine from imagery": 1
+ },
+ "flags_for_reviewer": 15,
+ "note": "Purposive, prioritised selection of review items; counts describe the reviewed items only and are not an accuracy estimate. Human fields are copied verbatim from the reviewer's export; nothing was completed."
+}

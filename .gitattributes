@@ -1,0 +1,12 @@
+# Store every file byte for byte: no line-ending conversion. Raw downloads (e.g. the CRLF metadata XML) and
+# checksummed results must stay identical to the files whose sha256 is recorded in the project.
+* -text
+
+# Binary data: never diff or merge as text
+*.tif    binary
+*.gpkg   binary
+*.qgz    binary
+*.zip    binary
+*.png    binary
+*.jpg    binary
+*.webp   binary

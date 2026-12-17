@@ -1,0 +1,29 @@
+{
+  "created": "2026-12-14T18:55:46+00:00",
+  "note": "Derived copy for QGIS only. Sources were read, never modified. Regenerate with qgis/build_qgis_data.py.",
+  "geopackage": "geochange_nl_qgis.gpkg",
+  "layers": {
+    "study_area": 1,
+    "change_groups_2022_2026": 40,
+    "bag_buildings_2026": 331,
+    "bag_removed_records": 7,
+    "bag_ai_correspondence_groups": 30,
+    "ai_roof_instances_2026": 34,
+    "ai_roof_instances_2022": 29
+  },
+  "images": {
+    "aerial_2022_16cm": "aerial_2022_16cm.vrt -> ../data/processed/aerial_2022_16cm.tif",
+    "aerial_2026_16cm": "aerial_2026_16cm.vrt -> ../data/processed/aerial_2026_16cm.tif",
+    "aerial_2022_8cm": "aerial_2022_8cm.vrt -> ../data/raw/aerial_2022_orthoHR.tif",
+    "aerial_2026_8cm": "aerial_2026_8cm.vrt -> ../data/raw/aerial_2026_orthoHR.tif"
+  },
+  "source_sha256": {
+    "outputs/bag_comparison/bag_comparison_2026.gpkg": "e979f450cfcb857624144d94a2855aa9782428833040ffd851ab99b2d6ef6710",
+    "outputs/change_detection/change_candidates_2022_2026.gpkg": "bc21277e45bdd1d6407de2d7d314ad48b3052dd9054214383e16364fe4c36145",
+    "outputs/synthesis/change_typology_2022_2026.csv": "e5de1ac05722a38d5d418cdc0fc0cf41622643ab102ab0663e196a8779a68747",
+    "data/processed/aerial_2022_16cm.tif": "71595d97fc75ad28baa2a94600e31a66e286081015d9e175b60f985aceac79df",
+    "data/processed/aerial_2026_16cm.tif": "86ee9e9abd5299fb4bb5f7406ff7fba5adda6542d1d1aca6da19a3fef8e84f3e",
+    "data/raw/aerial_2022_orthoHR.tif": "0ccbc1755e395e2a4f11f01291a47625f959c117d3bfe1638a3eba8c5b83a36b",
+    "data/raw/aerial_2026_orthoHR.tif": "1be95a9b8f497991571a82e85cbf8a6173ab374158eed5dfa794ed2c9f7f9dbb"
+  }
+}
