@@ -6,7 +6,7 @@ AI-assisted building change detection and BAG data-quality assessment from Dutch
 [![Docs & figures: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20figures-CC%20BY%204.0-lightgrey.svg)](LICENSES.md)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-informational.svg)
 
-GeoChange NL is an independent GeoAI project by Kleber Pereira. It tests whether open aerial imagery, a
+GeoChange NL is an independent GeoAI project and it tests whether open aerial imagery, a
 pretrained segmentation model and the Dutch building register (BAG) can together point a reviewer to buildings
 that have changed, and to places where the register and the imagery disagree.
 
